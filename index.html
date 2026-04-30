@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesys Customer Information</title>
+<style>
+  :root {
+    --primary: #0b5cab;
+    --primary-dark: #063d72;
+    --accent: #008c95;
+    --success: #2f7d32;
+    --warning: #b86b00;
+    --danger: #b3261e;
+    --ink: #1c2733;
+    --muted: #5a6674;
+    --line: #d8e0e8;
+    --soft: #f4f7fa;
+    --soft-blue: #eaf3fb;
+    --soft-green: #eaf6ec;
+    --soft-amber: #fff4dd;
+    --soft-red: #fae8e6;
+    --white: #ffffff;
+    --radius: 8px;
+    --shadow: 0 8px 22px rgba(18, 38, 63, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--soft);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .shell {
+    width: min(1180px, calc(100% - 32px));
+    margin: 22px auto 36px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  .header .sub {
+    margin-top: 5px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.9rem;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .logo-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    flex: 0 0 auto;
+    overflow: hidden;
+  }
+
+  .logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .alert {
+    margin: 16px 0;
+    padding: 12px 14px;
+    background: var(--soft-amber);
+    border: 1px solid #f1cf8a;
+    border-left: 5px solid var(--warning);
+    border-radius: var(--radius);
+    color: #5a3c05;
+    font-weight: 600;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .summary-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: 0 3px 10px rgba(18, 38, 63, 0.05);
+    min-width: 0;
+  }
+
+  .summary-label {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .summary-value {
+    margin-top: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 16px;
+  }
+
+  .section-kicker {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .guide-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .talk-track {
+    background: #fbfcfd;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px;
+    color: var(--ink);
+    font-size: 1.02rem;
+    font-weight: 650;
+  }
+
+  .talk-track p {
+    margin: 0;
+  }
+
+  .verify-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .verify-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 11px;
+    min-width: 0;
+  }
+
+  .verify-label {
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .verify-value {
+    margin-top: 4px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+  }
+
+  .quick-links {
+    display: grid;
+    gap: 8px;
+  }
+
+  .quick-link {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--white);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    padding: 9px 12px;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .quick-link:hover {
+    filter: brightness(0.92);
+  }
+
+  .account-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+
+  .account-name {
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+
+  .account-number {
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .detail-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .detail-label {
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .detail-value {
+    margin-top: 3px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 16px;
+  }
+
+  .tab {
+    appearance: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 11px 13px 10px;
+    font: inherit;
+    font-weight: 800;
+  }
+
+  .tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .tab:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid rgba(0, 140, 149, 0.34);
+    outline-offset: 2px;
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card h2 {
+    margin: 0 0 16px;
+    color: var(--primary);
+    font-size: 1.12rem;
+    letter-spacing: 0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #c6d1dc;
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    padding: 10px 11px;
+  }
+
+  textarea {
+    min-height: 104px;
+    resize: vertical;
+  }
+
+  input.changed,
+  textarea.changed,
+  select.changed {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 140, 149, 0.12);
+  }
+
+  .field-note {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  .required {
+    color: var(--danger);
+  }
+
+  .checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+
+  .check {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: #fbfcfd;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .check input {
+    width: 18px;
+    min-height: 18px;
+    height: 18px;
+    margin: 0;
+    flex: 0 0 auto;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--white);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    padding: 10px 14px;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+  }
+
+  .btn-success {
+    background: var(--success);
+  }
+
+  .btn-warning {
+    background: var(--warning);
+  }
+
+  .btn-muted {
+    background: #6a7480;
+  }
+
+  .btn:hover {
+    filter: brightness(0.92);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+  }
+
+  th,
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  th {
+    background: var(--soft-blue);
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  td {
+    overflow-wrap: anywhere;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .badge-ok {
+    background: var(--soft-green);
+    color: var(--success);
+  }
+
+  .badge-change {
+    background: #e6f6f7;
+    color: #006c73;
+  }
+
+  .badge-missing {
+    background: var(--soft-red);
+    color: var(--danger);
+  }
+
+  .toast-wrap {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    width: min(360px, calc(100% - 36px));
+  }
+
+  .toast {
+    background: #203040;
+    color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    font-weight: 700;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 24, 38, 0.46);
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.active {
+    display: flex;
+  }
+
+  .modal {
+    width: min(440px, 100%);
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 48px rgba(18, 38, 63, 0.22);
+    padding: 22px;
+  }
+
+  .modal h2 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 1.16rem;
+  }
+
+  .modal p {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    .summary,
+    .demo-grid,
+    .detail-list,
+    .verify-grid,
+    .grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .shell {
+      width: min(100% - 22px, 1180px);
+      margin-top: 12px;
+    }
+
+    .header,
+    .summary,
+    .demo-grid,
+    .detail-list,
+    .verify-grid,
+    .grid-2,
+    .grid-3,
+    .checks {
+      grid-template-columns: 1fr;
+    }
+
+    .header {
+      display: grid;
+    }
+
+    .status-row {
+      justify-content: flex-start;
+    }
+
+    .actions {
+      display: grid;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="secureFlowModal" role="dialog" aria-modal="true" aria-labelledby="secureFlowTitle">
+  <div class="modal">
+    <h2 id="secureFlowTitle">Secure Flow Started</h2>
+    <p id="secureFlowMessage">Transferring this call to a secure flow. Sensitive entries are masked from the agent and normal recording.</p>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" id="closeSecureFlowBtn">Back to Call</button>
+    </div>
+  </div>
+</div>
+
+<main class="shell">
+  <header class="header">
+    <div class="brand-lockup">
+      <div class="logo-badge" id="demoLogo">GC</div>
+      <div>
+        <h1 id="pageTitle">Customer Information</h1>
+        <div class="sub" id="pageSubtitle">Genesys Cloud agent view</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="pill" id="callStatusPill">Customer Call</span>
+      <span class="pill" id="mappedCountPill">0 fields received</span>
+    </div>
+  </header>
+
+  <div class="alert">HIPAA reminder: verify caller identity before discussing protected health information.</div>
+
+  <section class="summary" aria-label="Customer summary">
+    <div class="summary-item">
+      <div class="summary-label">Customer</div>
+      <div class="summary-value" id="summaryName">Not provided</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Phone</div>
+      <div class="summary-value" id="summaryPhone">Not provided</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Account</div>
+      <div class="summary-value" id="summaryAccount">Not provided</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Start Date</div>
+      <div class="summary-value" id="summaryStartDate">Not provided</div>
+    </div>
+  </section>
+
+  <section class="demo-grid" aria-label="Demo script and links">
+    <div class="card">
+      <div class="guide-header">
+        <div>
+          <div class="section-kicker">Call Guide</div>
+          <h2 id="scriptTitle">Verify Customer</h2>
+        </div>
+        <span class="badge badge-change">Live Call</span>
+      </div>
+
+      <div class="talk-track" id="agentScriptLines"></div>
+      <div class="verify-grid" id="guideChecks"></div>
+
+      <div class="actions">
+        <button class="btn btn-success" type="button" id="guideVerifiedBtn">Verified</button>
+        <button class="btn btn-warning" type="button" id="guideNeedsUpdateBtn">Needs Update</button>
+        <button class="btn btn-primary" type="button" id="guideAccountBtn">Open Account</button>
+        <button class="btn btn-muted" type="button" id="copyScriptBtn">Copy Talk Track</button>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="section-kicker">Resources</div>
+      <h2 id="quickLinksTitle">Quick Links</h2>
+      <div class="quick-links" id="quickLinks"></div>
+    </aside>
+  </section>
+
+  <section class="card">
+    <div class="section-kicker">External Data Lookup</div>
+    <h2 id="casesTitle">Open Cases</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Case Number</th>
+            <th>Status</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody id="caseRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Customer information tabs">
+    <button class="tab active" type="button" data-tab="customer">Home</button>
+    <button class="tab" type="button" data-tab="account">Account</button>
+    <button class="tab" type="button" data-tab="review">Call Review</button>
+    <button class="tab" type="button" data-tab="updates">Updates</button>
+  </nav>
+
+  <section id="customer" class="panel active">
+    <div class="card">
+      <h2>Customer Information</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="firstName">First Name <span class="required">*</span></label>
+          <input id="firstName" autocomplete="given-name">
+          <div class="field-note" id="firstNameSource"></div>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name <span class="required">*</span></label>
+          <input id="lastName" autocomplete="family-name">
+          <div class="field-note" id="lastNameSource"></div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="required">*</span></label>
+          <input id="phone" type="tel" autocomplete="tel">
+          <div class="field-note" id="phoneSource"></div>
+        </div>
+        <div class="field">
+          <label for="accountNumber">Account Number</label>
+          <input id="accountNumber" autocomplete="off">
+          <div class="field-note" id="accountNumberSource"></div>
+        </div>
+        <div class="field">
+          <label for="startDate">Start Date</label>
+          <input id="startDate" type="date">
+          <div class="field-note" id="startDateSource"></div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email">
+          <div class="field-note" id="emailSource"></div>
+        </div>
+        <div class="field">
+          <label for="verificationStatus">Verification Status</label>
+          <select id="verificationStatus">
+            <option value="">Select status...</option>
+            <option value="verified">Verified</option>
+            <option value="partial">Partially verified</option>
+            <option value="not-verified">Not verified</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 16px;">
+        <label for="address">Address</label>
+        <input id="address" autocomplete="street-address">
+        <div class="field-note" id="addressSource"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="markVerifiedBtn">Mark Customer Verified</button>
+        <button class="btn btn-accent" type="button" id="copyCustomerBtn">Copy Customer Info</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="account" class="panel">
+    <div class="card">
+      <div class="account-hero">
+        <div>
+          <div class="section-kicker" id="accountTitle">Account Information</div>
+          <div class="account-name" id="accountCustomerName">Not provided</div>
+          <div class="account-number" id="accountHeaderNumber">Account not provided</div>
+        </div>
+        <span class="badge badge-ok" id="accountStatusBadge">Active</span>
+      </div>
+
+      <div class="detail-list">
+        <div>
+          <div class="detail-label">Phone</div>
+          <div class="detail-value" id="accountPhone">Not provided</div>
+        </div>
+        <div>
+          <div class="detail-label">Email</div>
+          <div class="detail-value" id="accountEmail">Not provided</div>
+        </div>
+        <div>
+          <div class="detail-label">Start Date</div>
+          <div class="detail-value" id="accountStartDate">Not provided</div>
+        </div>
+        <div>
+          <div class="detail-label">Plan</div>
+          <div class="detail-value" id="accountPlan">Not provided</div>
+        </div>
+        <div>
+          <div class="detail-label">Balance</div>
+          <div class="detail-value" id="accountBalance">Not provided</div>
+        </div>
+        <div>
+          <div class="detail-label">Last Updated</div>
+          <div class="detail-value" id="accountLastUpdated">Not provided</div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 16px;">
+        <label>Address</label>
+        <input id="accountAddress" readonly>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="backHomeBtn">Back to Home</button>
+        <button class="btn btn-accent" type="button" id="copyAccountBtn">Copy Account Info</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="accountActivityTitle">Account Activity</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Summary</th>
+            </tr>
+          </thead>
+          <tbody id="accountActivityRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" class="panel">
+    <div class="card">
+      <h2>Call Review</h2>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="confirmName"> Confirmed customer name</label>
+        <label class="check"><input type="checkbox" id="confirmPhone"> Confirmed best phone number</label>
+        <label class="check"><input type="checkbox" id="confirmAddress"> Confirmed mailing address</label>
+        <label class="check"><input type="checkbox" id="confirmAccount"> Confirmed account number</label>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="field">
+          <label for="callReason">Reason for Call</label>
+          <select id="callReason">
+            <option value="">Select reason...</option>
+            <option value="update-customer-info">Update customer information</option>
+            <option value="account-question">Account question</option>
+            <option value="service-question">Service question</option>
+            <option value="callback-request">Callback request</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="outcome">Outcome</label>
+          <select id="outcome">
+            <option value="">Select outcome...</option>
+            <option value="completed">Completed</option>
+            <option value="callback-needed">Callback needed</option>
+            <option value="transferred">Transferred</option>
+            <option value="escalated">Escalated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 16px;">
+        <label for="agentNotes">Agent Notes</label>
+        <textarea id="agentNotes"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates" class="panel">
+    <div class="card">
+      <h2>Updated Information</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Genesys URL Parameter</th>
+              <th>Field</th>
+              <th>Original Value</th>
+              <th>Current Value</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="changeRows"></tbody>
+        </table>
+      </div>
+
+      <div class="field" style="margin-top: 16px;">
+        <label for="updateSummary">Update Summary</label>
+        <textarea id="updateSummary" readonly></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-success" type="button" id="copySummaryBtn">Copy Update Summary</button>
+        <button class="btn btn-primary" type="button" id="downloadJsonBtn">Download Update JSON</button>
+        <button class="btn btn-muted" type="button" id="resetBtn">Reset to URL Data</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  /*
+    Genesys Cloud demo template settings.
+    For a new customer demo, this is the main section to update:
+    - demo title, company name, colors, logo text or logo URL
+    - quick links
+    - agent script text
+    - open case examples
+
+    Primary URL field mapping:
+    ?FNAME={{FNAME}}&LNAME={{LNAME}}&PHONE={{PHONE}}&ADDRESS={{ADDRESS}}&ACCOUNT={{ACCOUNT}}&START_DATE={{START_DATE}}
+
+    Optional demo/company mapping:
+    &COMPANY={{COMPANY}}
+  */
+  const DEMO_CONFIG = {
+    pageTitle: "Customer Information",
+    browserTitle: "Genesys Customer Information",
+    companyName: "Genesys Cloud",
+    subtitle: "Genesys Cloud agent view",
+    callType: "Customer Call",
+    logoText: "GC",
+    logoUrl: "",
+    companyWebsiteUrl: "https://www.genesys.com",
+    knowledgeBaseUrl: "https://help.mypurecloud.com/",
+    secureFlowMessage: "Transferring this call to a secure flow. Sensitive entries are masked from the agent and normal recording.",
+    agentName: "Alex",
+    colors: {
+      primary: "#0b5cab",
+      primaryDark: "#063d72",
+      accent: "#008c95"
+    },
+    fieldMap: [
+      {
+        param: "FNAME",
+        aliases: ["firstName", "fname", "CustomerFirstName", "Customer_First_Name"],
+        fieldId: "firstName",
+        label: "First Name"
+      },
+      {
+        param: "LNAME",
+        aliases: ["lastName", "lname", "CustomerLastName", "Customer_Last_Name"],
+        fieldId: "lastName",
+        label: "Last Name"
+      },
+      {
+        param: "PHONE",
+        aliases: ["phone", "phoneNumber", "CustomerPhone", "CustomerPhoneNumber", "ANI"],
+        fieldId: "phone",
+        label: "Phone",
+        formatter: "phone"
+      },
+      {
+        param: "ADDRESS",
+        aliases: ["address", "CustomerAddress", "CustomerAddressLine1", "Customer_Address_Line_1"],
+        fieldId: "address",
+        label: "Address"
+      },
+      {
+        param: "ACCOUNT",
+        aliases: ["account", "accountNumber", "CustomerAccount", "CustomerAccountNumber", "CustomerId"],
+        fieldId: "accountNumber",
+        label: "Account Number"
+      },
+      {
+        param: "START_DATE",
+        aliases: ["startDate", "serviceStart", "ServiceStartDate", "CustomerStartDate"],
+        fieldId: "startDate",
+        label: "Start Date",
+        formatter: "date"
+      },
+      {
+        param: "EMAIL",
+        aliases: ["email", "CustomerEmail", "Customer_Email"],
+        fieldId: "email",
+        label: "Email",
+        optional: true
+      }
+    ],
+    scriptTitle: "Verify Customer",
+    scriptLines: [
+      "Thanks for calling {{companyName}}. This is {{agentName}}.",
+      "Before we continue, I will quickly verify the account and make sure we have the right customer information."
+    ],
+    guideFields: [
+      { label: "Customer", key: "fullName" },
+      { label: "Phone", key: "phone" },
+      { label: "Account", key: "accountNumber" },
+      { label: "Address", key: "address" }
+    ],
+    quickLinksTitle: "Quick Links",
+    quickLinks: [
+      { label: "Company Website", type: "external", urlKey: "companyWebsiteUrl" },
+      { label: "Knowledge Base", type: "external", urlKey: "knowledgeBaseUrl" },
+      { label: "Salesforce", type: "external", url: "https://www.salesforce.com/" },
+      { label: "Payment - Secure Flow", type: "action", action: "secure-flow" },
+      { label: "Account", type: "panel", target: "account" }
+    ],
+    accountTitle: "Account Information",
+    accountDefaults: {
+      status: "Active",
+      plan: "Customer Care",
+      balance: "$0.00",
+      lastUpdated: "Today"
+    },
+    accountActivityTitle: "Account Activity",
+    accountActivity: [
+      {
+        date: "Today",
+        type: "Profile Review",
+        summary: "Customer profile opened from the active call."
+      },
+      {
+        date: "Previous Contact",
+        type: "Address Confirmation",
+        summary: "Customer requested confirmation of the mailing address on file."
+      }
+    ],
+    casesTitle: "Open Cases",
+    openCases: [
+      {
+        number: "CASE-10248",
+        status: "Open",
+        description: "Customer requested an address confirmation during the previous call."
+      },
+      {
+        number: "CASE-10231",
+        status: "Pending",
+        description: "Follow up needed for account service date verification."
+      }
+    ]
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const FIELD_MAP = DEMO_CONFIG.fieldMap;
+  const originalValues = {};
+  const originalParamSources = {};
+
+  function allParamNames(item) {
+    return [item.param, ...(item.aliases || [])];
+  }
+
+  function readParam(name) {
+    for (const [key, value] of params.entries()) {
+      if (key.toUpperCase() === name.toUpperCase()) {
+        return (value || "").trim();
+      }
+    }
+    return "";
+  }
+
+  function readFirstParam(names) {
+    for (const name of names) {
+      const value = readParam(name);
+      if (value) return { key: name, value };
+    }
+    return { key: "", value: "" };
+  }
+
+  function normalizeDate(value) {
+    const clean = (value || "").trim();
+    if (!clean) return "";
+
+    const isoMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+
+    const slashMatch = clean.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+    if (slashMatch) {
+      const month = slashMatch[1].padStart(2, "0");
+      const day = slashMatch[2].padStart(2, "0");
+      return `${slashMatch[3]}-${month}-${day}`;
+    }
+
+    const parsed = new Date(clean);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().slice(0, 10);
+    }
+
+    return "";
+  }
+
+  function formatPhone(value) {
+    const digits = (value || "").replace(/\D/g, "");
+    if (digits.length === 10) {
+      return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+    }
+    if (digits.length === 11 && digits.startsWith("1")) {
+      return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+    }
+    return (value || "").trim();
+  }
+
+  function formatMappedValue(item, value) {
+    if (item.formatter === "phone") return formatPhone(value);
+    if (item.formatter === "date") return normalizeDate(value);
+    return (value || "").trim();
+  }
+
+  function displayValue(value) {
+    return value && value.trim() ? value : "Not provided";
+  }
+
+  function getFieldValue(fieldId) {
+    const el = document.getElementById(fieldId);
+    return el ? el.value.trim() : "";
+  }
+
+  function setFieldValue(fieldId, value) {
+    const el = document.getElementById(fieldId);
+    if (el) el.value = value;
+  }
+
+  function sourceNote(fieldId, item, value) {
+    const note = document.getElementById(`${fieldId}Source`);
+    if (!note) return;
+    const source = originalParamSources[fieldId] || item.param;
+    note.textContent = value
+      ? `Received from ${source}`
+      : `No ${item.param} value received`;
+  }
+
+  function companyNameFromUrl() {
+    const found = readFirstParam([
+      "COMPANY",
+      "COMPANY_NAME",
+      "CompanyName",
+      "CustomCompanyName",
+      "CustomScriptHeader"
+    ]);
+
+    return found.value || DEMO_CONFIG.companyName;
+  }
+
+  function applyDemoConfig() {
+    const root = document.documentElement;
+    root.style.setProperty("--primary", DEMO_CONFIG.colors.primary);
+    root.style.setProperty("--primary-dark", DEMO_CONFIG.colors.primaryDark);
+    root.style.setProperty("--accent", DEMO_CONFIG.colors.accent);
+
+    DEMO_CONFIG.companyName = companyNameFromUrl();
+
+    document.title = DEMO_CONFIG.browserTitle;
+    document.getElementById("pageTitle").textContent = DEMO_CONFIG.pageTitle;
+    document.getElementById("pageSubtitle").textContent = DEMO_CONFIG.subtitle;
+    document.getElementById("callStatusPill").textContent = DEMO_CONFIG.callType;
+    document.getElementById("scriptTitle").textContent = DEMO_CONFIG.scriptTitle;
+    document.getElementById("quickLinksTitle").textContent = DEMO_CONFIG.quickLinksTitle;
+    document.getElementById("casesTitle").textContent = DEMO_CONFIG.casesTitle;
+    document.getElementById("accountTitle").textContent = DEMO_CONFIG.accountTitle;
+    document.getElementById("accountActivityTitle").textContent = DEMO_CONFIG.accountActivityTitle;
+    document.getElementById("secureFlowMessage").textContent = DEMO_CONFIG.secureFlowMessage;
+
+    const logo = document.getElementById("demoLogo");
+    if (DEMO_CONFIG.logoUrl) {
+      logo.innerHTML = `<img src="${escapeHtml(DEMO_CONFIG.logoUrl)}" alt="${escapeHtml(DEMO_CONFIG.companyName)} logo">`;
+    } else {
+      logo.textContent = DEMO_CONFIG.logoText;
+    }
+  }
+
+  function loadUrlData() {
+    let receivedCount = 0;
+    const countableFields = FIELD_MAP.filter(item => !item.optional);
+
+    FIELD_MAP.forEach(item => {
+      const found = readFirstParam(allParamNames(item));
+      const value = formatMappedValue(item, found.value);
+
+      originalValues[item.fieldId] = value;
+      originalParamSources[item.fieldId] = found.key || item.param;
+      setFieldValue(item.fieldId, value);
+      sourceNote(item.fieldId, item, value);
+      if (value && !item.optional) receivedCount += 1;
+    });
+
+    document.getElementById("mappedCountPill").textContent =
+      `${receivedCount} of ${countableFields.length} fields received`;
+  }
+
+  function customerPayload() {
+    return {
+      firstName: getFieldValue("firstName"),
+      lastName: getFieldValue("lastName"),
+      phone: getFieldValue("phone"),
+      address: getFieldValue("address"),
+      accountNumber: getFieldValue("accountNumber"),
+      startDate: getFieldValue("startDate"),
+      email: getFieldValue("email"),
+      verificationStatus: getFieldValue("verificationStatus"),
+      callReason: getFieldValue("callReason"),
+      outcome: getFieldValue("outcome"),
+      agentNotes: getFieldValue("agentNotes")
+    };
+  }
+
+  function showPanel(panelId) {
+    document.querySelectorAll(".tab").forEach(item => {
+      item.classList.toggle("active", item.dataset.tab === panelId);
+    });
+
+    document.querySelectorAll(".panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === panelId);
+    });
+  }
+
+  function changedFields() {
+    return FIELD_MAP.filter(item => {
+      return getFieldValue(item.fieldId) !== (originalValues[item.fieldId] || "");
+    });
+  }
+
+  function agentName() {
+    const found = readFirstParam(["AGENT_NAME", "AgentName", "Scripter.Agent Name", "ScripterAgentName"]);
+    return found.value || DEMO_CONFIG.agentName;
+  }
+
+  function templateContext() {
+    const payload = customerPayload();
+    const fullName = `${payload.firstName} ${payload.lastName}`.trim();
+
+    return {
+      company: DEMO_CONFIG.companyName,
+      companyname: DEMO_CONFIG.companyName,
+      customcompanyname: DEMO_CONFIG.companyName,
+      customscriptheader: DEMO_CONFIG.companyName,
+      agentname: agentName(),
+      scripteragentname: agentName(),
+      firstname: payload.firstName || "the customer",
+      fname: payload.firstName || "the customer",
+      customerfirstname: payload.firstName || "the customer",
+      lastname: payload.lastName,
+      lname: payload.lastName,
+      customerlastname: payload.lastName,
+      fullname: fullName || "the customer",
+      customerfullname: fullName || "the customer",
+      phone: payload.phone || "the best phone number",
+      phonenumber: payload.phone || "the best phone number",
+      customerphone: payload.phone || "the best phone number",
+      address: payload.address || "the address on file",
+      customeraddress: payload.address || "the address on file",
+      customeraddressline1: payload.address || "the address on file",
+      account: payload.accountNumber || "the account on file",
+      accountnumber: payload.accountNumber || "the account on file",
+      customeraccountnumber: payload.accountNumber || "the account on file",
+      startdate: payload.startDate || "the start date on file",
+      servicestartdate: payload.startDate || "the start date on file",
+      email: payload.email || "the email on file",
+      customeremail: payload.email || "the email on file"
+    };
+  }
+
+  function normalizeTemplateKey(key) {
+    return String(key).replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+  }
+
+  function renderTemplate(text) {
+    const context = templateContext();
+    return String(text).replace(/\{\{\s*([^}]+?)\s*\}\}/g, (match, rawKey) => {
+      const key = normalizeTemplateKey(rawKey);
+      return context[key] || match;
+    });
+  }
+
+  function renderAgentScript() {
+    const lines = DEMO_CONFIG.scriptLines.map(renderTemplate).join(" ");
+
+    document.getElementById("agentScriptLines").innerHTML = `<p>${escapeHtml(lines)}</p>`;
+    renderGuideChecks();
+  }
+
+  function guideValue(key) {
+    const payload = customerPayload();
+    const fullName = `${payload.firstName} ${payload.lastName}`.trim();
+    const values = {
+      fullName,
+      phone: payload.phone,
+      accountNumber: payload.accountNumber,
+      address: payload.address,
+      email: payload.email,
+      startDate: payload.startDate
+    };
+
+    return values[key] || "";
+  }
+
+  function renderGuideChecks() {
+    const cards = DEMO_CONFIG.guideFields.map(item => {
+      return `
+        <div class="verify-card">
+          <div class="verify-label">${escapeHtml(item.label)}</div>
+          <div class="verify-value">${escapeHtml(displayValue(guideValue(item.key)))}</div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("guideChecks").innerHTML = cards;
+  }
+
+  function renderQuickLinks() {
+    const links = DEMO_CONFIG.quickLinks.map((link, index) => {
+      const url = link.urlKey ? DEMO_CONFIG[link.urlKey] : link.url;
+
+      if (link.type === "external" && url && url !== "#") {
+        return `<a class="quick-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`;
+      }
+
+      return `<button class="quick-link" type="button" data-link-index="${index}">${escapeHtml(link.label)}</button>`;
+    }).join("");
+
+    document.getElementById("quickLinks").innerHTML = links;
+
+    document.querySelectorAll("button.quick-link").forEach(button => {
+      button.addEventListener("click", () => {
+        const link = DEMO_CONFIG.quickLinks[Number(button.dataset.linkIndex)];
+
+        if (link.type === "panel" && link.target) {
+          showPanel(link.target);
+          showToast(`${link.label} opened`);
+          return;
+        }
+
+        if (link.type === "action" && link.action === "secure-flow") {
+          showSecureFlowPopup();
+          return;
+        }
+
+        showToast(`${link.label} selected`);
+      });
+    });
+  }
+
+  function showSecureFlowPopup() {
+    document.getElementById("secureFlowModal").classList.add("active");
+  }
+
+  function hideSecureFlowPopup() {
+    document.getElementById("secureFlowModal").classList.remove("active");
+  }
+
+  function markCustomerVerified() {
+    setFieldValue("verificationStatus", "verified");
+    document.getElementById("confirmName").checked = true;
+    document.getElementById("confirmPhone").checked = true;
+    document.getElementById("confirmAddress").checked = true;
+    document.getElementById("confirmAccount").checked = Boolean(getFieldValue("accountNumber"));
+    updateSummary();
+    showToast("Customer marked verified");
+  }
+
+  function flagNeedsUpdate() {
+    setFieldValue("verificationStatus", "partial");
+    showPanel("customer");
+    updateSummary();
+    showToast("Review and update customer details");
+  }
+
+  function caseFromUrl() {
+    const number = readFirstParam(["CRM_CaseNumber", "CASE_NUMBER", "CaseNumber"]);
+    const status = readFirstParam(["CRM_CaseStatus", "CASE_STATUS", "CaseStatus"]);
+    const description = readFirstParam(["CRM_CaseSubject", "CRM_CaseDescription", "CASE_DESCRIPTION", "CaseDescription"]);
+
+    if (!number.value && !status.value && !description.value) return null;
+
+    return {
+      number: number.value || "Case from URL",
+      status: status.value || "Open",
+      description: description.value || "No case description provided"
+    };
+  }
+
+  function renderCases() {
+    const urlCase = caseFromUrl();
+    const cases = urlCase ? [urlCase] : DEMO_CONFIG.openCases;
+
+    if (!cases.length) {
+      document.getElementById("caseRows").innerHTML = `
+        <tr>
+          <td colspan="3">No open cases</td>
+        </tr>
+      `;
+      return;
+    }
+
+    document.getElementById("caseRows").innerHTML = cases.map(item => {
+      return `
+        <tr>
+          <td>${escapeHtml(renderTemplate(item.number))}</td>
+          <td><span class="badge badge-change">${escapeHtml(renderTemplate(item.status))}</span></td>
+          <td>${escapeHtml(renderTemplate(item.description))}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function accountValue(paramNames, fallback) {
+    const found = readFirstParam(paramNames);
+    return found.value || fallback || "";
+  }
+
+  function renderAccountInfo() {
+    const payload = customerPayload();
+    const fullName = `${payload.firstName} ${payload.lastName}`.trim();
+    const accountNumber = payload.accountNumber || accountValue(["ACCOUNT_NUMBER", "AccountNumber"], "");
+    const status = accountValue(["ACCOUNT_STATUS", "AccountStatus"], DEMO_CONFIG.accountDefaults.status);
+    const plan = accountValue(["ACCOUNT_PLAN", "AccountPlan", "Plan"], DEMO_CONFIG.accountDefaults.plan);
+    const balance = accountValue(["ACCOUNT_BALANCE", "AccountBalance", "Balance"], DEMO_CONFIG.accountDefaults.balance);
+    const lastUpdated = accountValue(["ACCOUNT_LAST_UPDATED", "AccountLastUpdated"], DEMO_CONFIG.accountDefaults.lastUpdated);
+
+    document.getElementById("accountCustomerName").textContent = displayValue(fullName);
+    document.getElementById("accountHeaderNumber").textContent = accountNumber
+      ? `Account ${accountNumber}`
+      : "Account not provided";
+    document.getElementById("accountStatusBadge").textContent = displayValue(status);
+    document.getElementById("accountPhone").textContent = displayValue(payload.phone);
+    document.getElementById("accountEmail").textContent = displayValue(payload.email);
+    document.getElementById("accountStartDate").textContent = displayValue(payload.startDate);
+    document.getElementById("accountPlan").textContent = displayValue(plan);
+    document.getElementById("accountBalance").textContent = displayValue(balance);
+    document.getElementById("accountLastUpdated").textContent = displayValue(lastUpdated);
+    setFieldValue("accountAddress", payload.address);
+
+    renderAccountActivity();
+  }
+
+  function renderAccountActivity() {
+    document.getElementById("accountActivityRows").innerHTML = DEMO_CONFIG.accountActivity.map(item => {
+      return `
+        <tr>
+          <td>${escapeHtml(renderTemplate(item.date))}</td>
+          <td>${escapeHtml(renderTemplate(item.type))}</td>
+          <td>${escapeHtml(renderTemplate(item.summary))}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function updateSummary() {
+    const first = getFieldValue("firstName");
+    const last = getFieldValue("lastName");
+    const fullName = `${first} ${last}`.trim();
+
+    document.getElementById("summaryName").textContent = displayValue(fullName);
+    document.getElementById("summaryPhone").textContent = displayValue(getFieldValue("phone"));
+    document.getElementById("summaryAccount").textContent = displayValue(getFieldValue("accountNumber"));
+    document.getElementById("summaryStartDate").textContent = displayValue(getFieldValue("startDate"));
+
+    FIELD_MAP.forEach(item => {
+      const el = document.getElementById(item.fieldId);
+      if (el) el.classList.toggle("changed", getFieldValue(item.fieldId) !== (originalValues[item.fieldId] || ""));
+    });
+
+    renderChangeRows();
+    renderUpdateSummary();
+    renderAgentScript();
+    renderCases();
+    renderAccountInfo();
+  }
+
+  function renderChangeRows() {
+    const rows = FIELD_MAP.map(item => {
+      const original = originalValues[item.fieldId] || "";
+      const current = getFieldValue(item.fieldId);
+      const isChanged = current !== original;
+      const statusClass = isChanged ? "badge-change" : original ? "badge-ok" : "badge-missing";
+      const statusText = isChanged ? "Changed" : original ? "From URL" : "Missing";
+      const aliases = (item.aliases || []).length
+        ? `<div class="field-note">Also accepts: ${escapeHtml(item.aliases.join(", "))}</div>`
+        : "";
+
+      return `
+        <tr>
+          <td><strong>${escapeHtml(item.param)}</strong>${aliases}</td>
+          <td>${escapeHtml(item.label)}</td>
+          <td>${escapeHtml(displayValue(original))}</td>
+          <td>${escapeHtml(displayValue(current))}</td>
+          <td><span class="badge ${statusClass}">${statusText}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("changeRows").innerHTML = rows;
+  }
+
+  function renderUpdateSummary() {
+    const payload = customerPayload();
+    const changes = changedFields();
+    const changeLines = changes.length
+      ? changes.map(item => {
+          const beforeValue = displayValue(originalValues[item.fieldId] || "");
+          const afterValue = displayValue(getFieldValue(item.fieldId));
+          return `- ${item.label}: ${beforeValue} -> ${afterValue}`;
+        }).join("\n")
+      : "- No URL-mapped fields changed";
+
+    const summary = [
+      `${DEMO_CONFIG.pageTitle} Summary`,
+      `Name: ${displayValue(`${payload.firstName} ${payload.lastName}`.trim())}`,
+      `Phone: ${displayValue(payload.phone)}`,
+      `Account: ${displayValue(payload.accountNumber)}`,
+      `Start Date: ${displayValue(payload.startDate)}`,
+      `Email: ${displayValue(payload.email)}`,
+      `Verification Status: ${displayValue(payload.verificationStatus)}`,
+      `Reason for Call: ${displayValue(payload.callReason)}`,
+      `Outcome: ${displayValue(payload.outcome)}`,
+      "",
+      "Changed Fields:",
+      changeLines,
+      "",
+      `Address: ${displayValue(payload.address)}`,
+      `Agent Notes: ${displayValue(payload.agentNotes)}`
+    ].join("\n");
+
+    document.getElementById("updateSummary").value = summary;
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  async function copyText(text, successMessage) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMessage);
+    } catch (error) {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand("copy");
+      helper.remove();
+      showToast(successMessage);
+    }
+  }
+
+  function showToast(message) {
+    const wrap = document.getElementById("toastWrap");
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    wrap.appendChild(toast);
+
+    setTimeout(() => toast.classList.add("show"), 10);
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 220);
+    }, 2600);
+  }
+
+  function downloadJson() {
+    const payload = {
+      demoConfig: {
+        pageTitle: DEMO_CONFIG.pageTitle,
+        companyName: DEMO_CONFIG.companyName
+      },
+      urlFieldMapping: FIELD_MAP.reduce((acc, item) => {
+        acc[item.fieldId] = {
+          primaryParam: item.param,
+          aliases: item.aliases || []
+        };
+        return acc;
+      }, {}),
+      originalValues,
+      currentValues: customerPayload(),
+      changedFields: changedFields().map(item => item.fieldId),
+      exportedAt: new Date().toISOString()
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `customer-update-${Date.now()}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast("Update JSON downloaded");
+  }
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      showPanel(tab.dataset.tab);
+    });
+  });
+
+  [...document.querySelectorAll("input, select, textarea")].forEach(field => {
+    field.addEventListener("input", updateSummary);
+    field.addEventListener("change", updateSummary);
+  });
+
+  document.getElementById("markVerifiedBtn").addEventListener("click", () => {
+    markCustomerVerified();
+  });
+
+  document.getElementById("copyCustomerBtn").addEventListener("click", () => {
+    const data = customerPayload();
+    const text = [
+      `Name: ${displayValue(`${data.firstName} ${data.lastName}`.trim())}`,
+      `Phone: ${displayValue(data.phone)}`,
+      `Account: ${displayValue(data.accountNumber)}`,
+      `Start Date: ${displayValue(data.startDate)}`,
+      `Email: ${displayValue(data.email)}`,
+      `Address: ${displayValue(data.address)}`
+    ].join("\n");
+    copyText(text, "Customer info copied");
+  });
+
+  document.getElementById("copyScriptBtn").addEventListener("click", () => {
+    const text = DEMO_CONFIG.scriptLines.map(renderTemplate).join("\n\n");
+    copyText(text, "Talk track copied");
+  });
+
+  document.getElementById("guideVerifiedBtn").addEventListener("click", markCustomerVerified);
+
+  document.getElementById("guideNeedsUpdateBtn").addEventListener("click", flagNeedsUpdate);
+
+  document.getElementById("guideAccountBtn").addEventListener("click", () => {
+    showPanel("account");
+  });
+
+  document.getElementById("closeSecureFlowBtn").addEventListener("click", hideSecureFlowPopup);
+
+  document.getElementById("secureFlowModal").addEventListener("click", event => {
+    if (event.target.id === "secureFlowModal") hideSecureFlowPopup();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") hideSecureFlowPopup();
+  });
+
+  document.getElementById("backHomeBtn").addEventListener("click", () => {
+    showPanel("customer");
+  });
+
+  document.getElementById("copyAccountBtn").addEventListener("click", () => {
+    const lines = [
+      `Customer: ${document.getElementById("accountCustomerName").textContent}`,
+      document.getElementById("accountHeaderNumber").textContent,
+      `Status: ${document.getElementById("accountStatusBadge").textContent}`,
+      `Phone: ${document.getElementById("accountPhone").textContent}`,
+      `Email: ${document.getElementById("accountEmail").textContent}`,
+      `Start Date: ${document.getElementById("accountStartDate").textContent}`,
+      `Plan: ${document.getElementById("accountPlan").textContent}`,
+      `Balance: ${document.getElementById("accountBalance").textContent}`,
+      `Address: ${displayValue(getFieldValue("accountAddress"))}`
+    ];
+
+    copyText(lines.join("\n"), "Account info copied");
+  });
+
+  document.getElementById("copySummaryBtn").addEventListener("click", () => {
+    copyText(document.getElementById("updateSummary").value, "Update summary copied");
+  });
+
+  document.getElementById("downloadJsonBtn").addEventListener("click", downloadJson);
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    FIELD_MAP.forEach(item => setFieldValue(item.fieldId, originalValues[item.fieldId] || ""));
+    updateSummary();
+    showToast("Fields reset to URL data");
+  });
+
+  applyDemoConfig();
+  loadUrlData();
+  renderQuickLinks();
+  updateSummary();
+</script>
+</body>
+</html>
